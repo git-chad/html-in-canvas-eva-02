@@ -1,10 +1,14 @@
-import { Wrapper } from "@/components/layout/wrapper"
-import DynamicCanvas from "@/components/webgl/canvas/dynamic"
+"use client"
+
+import dynamic from "next/dynamic"
+
+const EvaExperiment = dynamic(
+  () => import("@/components/experiments/eva-experiment"),
+  {
+    ssr: false,
+  }
+)
 
 export default function Home() {
-  return (
-    <Wrapper theme="dark">
-      <DynamicCanvas />
-    </Wrapper>
-  )
+  return <EvaExperiment />
 }

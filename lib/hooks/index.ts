@@ -8,5 +8,6 @@
  *   import { useDeviceDetection, usePrefetch } from '@/hooks/use-device-detection'
  */
 
+export { useCrtPipeline } from "./use-crt-pipeline"
 export { useDeviceDetection } from "./use-device-detection"
 export { usePrefetch } from "./use-prefetch"

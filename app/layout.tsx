@@ -1,22 +1,22 @@
-import type { Metadata, Viewport } from "next";
-import { Geist } from "next/font/google";
-import { type PropsWithChildren, Suspense } from "react";
-import { Link } from "@/components/ui/link";
-import { fontsVariable } from "@/lib/styles/fonts";
-import AppData from "@/package.json";
-import "@/lib/styles/index.css";
-import { cn } from "@/lib/styles/cn";
+import type { Metadata, Viewport } from "next"
+import { Geist } from "next/font/google"
+import { type PropsWithChildren, Suspense } from "react"
+import { Link } from "@/components/ui/link"
+import { fontsVariable } from "@/lib/styles/fonts"
+import AppData from "@/package.json"
+import "@/lib/styles/index.css"
+import { cn } from "@/lib/styles/cn"
 
-const APP_NAME = AppData.name;
-const APP_DEFAULT_TITLE = "Basement Starter";
-const APP_TITLE_TEMPLATE = "%s - Basement Starter";
-const APP_DESCRIPTION = AppData.description;
-const APP_BASE_URL =
-  process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000";
+const APP_NAME = AppData.name
+const APP_DEFAULT_TITLE = "Eva - HTML in Canvas"
+const APP_TITLE_TEMPLATE =
+  "%s - HTML in Canvas experiment of a hella vibecoded EVA-02 HUD"
+const APP_DESCRIPTION = AppData.description
+const APP_BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000"
 
 const geist = Geist({
   subsets: ["latin"],
-});
+})
 
 export const metadata: Metadata = {
   alternates: {
@@ -69,12 +69,12 @@ export const metadata: Metadata = {
       template: APP_TITLE_TEMPLATE,
     },
   },
-};
+}
 
 export const viewport: Viewport = {
   colorScheme: "normal",
   themeColor: "#000000",
-};
+}
 
 export default async function Layout({ children }: PropsWithChildren) {
   return (
@@ -99,5 +99,5 @@ export default async function Layout({ children }: PropsWithChildren) {
         {children}
       </body>
     </html>
-  );
+  )
 }

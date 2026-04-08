@@ -1,4 +1,4 @@
-import { Geist_Mono } from "next/font/google";
+import { Geist_Mono, Oxanium } from "next/font/google";
 
 const mono = Geist_Mono({
   subsets: ["latin"],
@@ -14,7 +14,14 @@ const mono = Geist_Mono({
   ],
 });
 
-const fonts = [mono];
+const display = Oxanium({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-display",
+  fallback: ["Eurostile", "Bank Gothic", "Arial Narrow", "sans-serif"],
+})
+
+const fonts = [mono, display];
 const fontsVariable = fonts.map((font) => font.variable).join(" ");
 
 export { fontsVariable };
