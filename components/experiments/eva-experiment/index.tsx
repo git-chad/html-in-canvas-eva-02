@@ -1,5 +1,6 @@
 "use client"
 
+import { useSceneController } from "@/lib/hooks/use-scene-controller"
 import { HtmlInCanvasSurface } from "./html-in-canvas-surface"
 import styles from "./index.module.css"
 import {
@@ -9,6 +10,7 @@ import {
   TelemetryPanel,
   TopBar,
 } from "./panels"
+import { SceneControls } from "./scene-controls"
 import { useEvaDashboard } from "./use-eva-dashboard"
 
 export default function EvaExperiment() {
@@ -24,17 +26,16 @@ export default function EvaExperiment() {
     designation,
   } = useEvaDashboard()
 
+  const scene = useSceneController("eva-terminal")
+
   return (
     <div className={styles.screen}>
-      <HtmlInCanvasSurface>
+      <HtmlInCanvasSurface crtParams={scene.params}>
         <div className={styles.ui}>
           <TopBar now={now} />
 
           <main className={styles.mainGrid}>
-            <TelemetryPanel
-              telemetry={telemetry}
-              glitchTarget={glitchTarget}
-            />
+            <TelemetryPanel telemetry={telemetry} glitchTarget={glitchTarget} />
             <PrimaryDisplayPanel
               designation={designation}
               statusMessage={statusMessage}
@@ -50,6 +51,7 @@ export default function EvaExperiment() {
           <StatusFooter blocks={blocks} glitchTarget={glitchTarget} />
         </div>
       </HtmlInCanvasSurface>
+      <SceneControls controller={scene} />
     </div>
   )
 }

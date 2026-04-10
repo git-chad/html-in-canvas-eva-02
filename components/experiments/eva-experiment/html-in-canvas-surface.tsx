@@ -2,6 +2,7 @@
 
 import { type ReactNode, useEffect, useRef, useState } from "react"
 import { useCrtPipeline } from "@/lib/hooks/use-crt-pipeline"
+import type { CrtPipelineParams } from "@/lib/webgl/crt/crt-pipeline"
 import styles from "./index.module.css"
 
 type Canvas2DWithHtmlInCanvas = CanvasRenderingContext2D & {
@@ -21,8 +22,10 @@ type HtmlInCanvasElement = HTMLCanvasElement & {
 
 export function HtmlInCanvasSurface({
   children,
+  crtParams,
 }: {
   children: ReactNode
+  crtParams?: CrtPipelineParams
 }) {
   const sourceCanvasRef = useRef<HTMLCanvasElement | null>(null)
   const outputCanvasRef = useRef<HTMLCanvasElement | null>(null)
@@ -30,6 +33,13 @@ export function HtmlInCanvasSurface({
   const [status, setStatus] = useState("")
 
   const { ready, pipelineRef } = useCrtPipeline(outputCanvasRef)
+
+  // Push scene-derived CRT params to the pipeline whenever they change
+  useEffect(() => {
+    if (ready && pipelineRef.current && crtParams) {
+      pipelineRef.current.updateParams(crtParams)
+    }
+  }, [ready, pipelineRef, crtParams])
 
   useEffect(() => {
     const sourceCanvas = sourceCanvasRef.current as HtmlInCanvasElement | null
